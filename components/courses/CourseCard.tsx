@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -43,9 +44,11 @@ const CourseCard = ({ course }: CourseCardProps) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="relative aspect-video overflow-hidden group">
-        <img
+        <Image
           src={course.thumbnail}
           alt={course.title}
+          fill
+          sizes="(max-width: 1024px) 100vw, 33vw"
           className={cn(
             "object-cover w-full h-full transition-transform duration-500 group-hover:scale-110",
             isHovered && "scale-110"

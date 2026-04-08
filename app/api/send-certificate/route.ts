@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 import { generateCertificate } from "@/utils/generateCertificate";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import connectDB from '@/lib/mongodb';
 import User from "@/models/User";
 import UserScore from "@/models/UserScore";
+import { sendEmail } from "@/lib/email";
 
 export async function POST(request: Request) {
   try {
@@ -45,18 +45,7 @@ export async function POST(request: Request) {
       total
     });
 
-    // Setup email transporter
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_APP_PASSWORD,
-      },
-    });
-
-    // Send email with certificate
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
+    await sendEmail({
       to: studentEmail,
       subject: `🎓 Certificate of Completion - ${courseTitle}`,
       html: `
@@ -118,9 +107,7 @@ export async function POST(request: Request) {
           contentType: "application/pdf",
         },
       ],
-    };
-
-    await transporter.sendMail(mailOptions);
+    });
 
     // Mark certificate as sent in database if quizResultId is provided
     if (quizResultId) {

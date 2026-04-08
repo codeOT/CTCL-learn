@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -42,11 +43,7 @@ export default function ViewTrainingPage() {
   const [training, setTraining] = useState<Training | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchTraining();
-  }, [params.id]);
-
-  const fetchTraining = async () => {
+  const fetchTraining = useCallback(async () => {
     try {
       const response = await fetch(`/api/trainings/${params.id}`);
       if (response.ok) {
@@ -61,7 +58,11 @@ export default function ViewTrainingPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [params.id, router]);
+
+  useEffect(() => {
+    fetchTraining();
+  }, [fetchTraining]);
 
   if (loading) {
     return (
@@ -103,9 +104,11 @@ export default function ViewTrainingPage() {
           <Card>
             <CardContent className="p-0">
               <div className="aspect-video w-full overflow-hidden rounded-t-lg">
-                <img
+                <Image
                   src={training.thumbnail}
                   alt={training.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 66vw"
                   className="w-full h-full object-cover"
                 />
               </div>

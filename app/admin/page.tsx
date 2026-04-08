@@ -4,6 +4,7 @@ import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -612,9 +613,11 @@ export default function AdminTrainingsPage() {
                               </div>
                             ) : (
                               <div className="relative rounded-lg border overflow-hidden">
-                                <img
+                                <Image
                                   src={thumbnailPreview}
                                   alt="Thumbnail preview"
+                                  width={1200}
+                                  height={480}
                                   className="w-full h-48 object-cover"
                                 />
                                 <Button
@@ -966,9 +969,11 @@ export default function AdminTrainingsPage() {
                                 Thumbnail Preview
                               </p>
                               <div className="rounded-lg border overflow-hidden max-w-md">
-                                <img
+                                <Image
                                   src={thumbnailPreview}
                                   alt="Training thumbnail"
+                                  width={1200}
+                                  height={480}
                                   className="w-full h-48 object-cover"
                                 />
                               </div>

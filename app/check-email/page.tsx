@@ -17,10 +17,10 @@ export default function CheckEmailPage() {
               Verification Email Sent!
             </h3>
             <p className="text-muted-foreground mb-4">
-              We've sent a verification link to your email address. Please check your inbox and click the link to verify your account.
+              We&apos;ve sent a verification link to your email address. Please check your inbox and click the link to verify your account.
             </p>
             <p className="text-sm text-muted-foreground">
-              Didn't receive the email? Check your spam folder.
+              Didn&apos;t receive the email? Check your spam folder.
             </p>
           </div>
           <Button asChild className="w-full">

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState, FormEvent, ChangeEvent } from "react";
+import { useCallback, useEffect, useState, FormEvent, ChangeEvent } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -69,11 +70,7 @@ export default function EditTrainingPage() {
   const [currentOptions, setCurrentOptions] = useState(["", "", "", ""]);
   const [currentCorrectAnswer, setCurrentCorrectAnswer] = useState(0);
 
-  useEffect(() => {
-    fetchTraining();
-  }, [params.id]);
-
-  const fetchTraining = async () => {
+  const fetchTraining = useCallback(async () => {
     try {
       const response = await fetch(`/api/trainings/${params.id}`);
       if (response.ok) {
@@ -102,7 +99,11 @@ export default function EditTrainingPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [params.id, router]);
+
+  useEffect(() => {
+    fetchTraining();
+  }, [fetchTraining]);
 
   // Thumbnail handlers 
   const handleThumbnailChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -317,9 +318,11 @@ export default function EditTrainingPage() {
                 </div>
               ) : (
                 <div className="relative rounded-lg border overflow-hidden">
-                  <img
+                  <Image
                     src={thumbnailPreview}
                     alt="Thumbnail preview"
+                    width={1200}
+                    height={480}
                     className="w-full h-48 object-cover"
                   />
                   <Button

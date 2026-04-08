@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Eye, EyeOff, CheckCircle2, XCircle, User, Mail, Lock, Sparkles } from "lucide-react";
@@ -204,9 +205,11 @@ export default function SignupPage() {
               </div>
 
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img
+                <Image
                   src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&w=800&q=80"
                   alt="Learning platform"
+                  width={1200}
+                  height={512}
                   className="w-full h-64 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

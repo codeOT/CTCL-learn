@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
+import Image from "next/image";
 import { getSession, signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useState } from "react";
@@ -164,9 +165,11 @@ export default function LoginPage() {
               </div>
 
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img
+                <Image
                   src="/tc.jpg"
                   alt="Learning platform"
+                  width={1200}
+                  height={512}
                   className="w-full h-64 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
@@ -330,7 +333,7 @@ export default function LoginPage() {
                     </div>
                     <div className="relative flex justify-center text-sm">
                       <span className="px-2 bg-white dark:bg-gray-900 text-muted-foreground">
-                        Don't have an account?
+                        Don&apos;t have an account?
                       </span>
                     </div>
                   </div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -314,10 +315,12 @@ const CourseDetails = ({ course }: CourseDetailsProps) => {
         <div className="lg:col-span-1">
           <div className="sticky top-24">
             <Card className="overflow-hidden">
-              <div className="aspect-video overflow-hidden">
-                <img
+              <div className="relative aspect-video overflow-hidden">
+                <Image
                   src={course.thumbnail}
                   alt={course.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover w-full h-full"
                 />
               </div>

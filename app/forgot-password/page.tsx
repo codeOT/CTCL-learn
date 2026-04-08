@@ -64,7 +64,7 @@ export default function ForgotPasswordPage() {
                     </div>
                     <h2 className="text-2xl font-bold mb-2">Reset your password</h2>
                     <p className="text-muted-foreground">
-                      Enter your email address and we'll send you a link to reset your password.
+                      Enter your email address and we&apos;ll send you a link to reset your password.
                     </p>
                   </div>
 
@@ -106,10 +106,10 @@ export default function ForgotPasswordPage() {
                   </div>
                   <h2 className="text-2xl font-bold mb-2">Check your email</h2>
                   <p className="text-muted-foreground mb-6">
-                    We've sent a password reset link to <strong>{email}</strong>
+                    We&apos;ve sent a password reset link to <strong>{email}</strong>
                   </p>
                   <p className="text-sm text-muted-foreground mb-6">
-                    Didn't receive the email? Check your spam folder or{" "}
+                    Didn&apos;t receive the email? Check your spam folder or{" "}
                     <button
                       onClick={() => setEmailSent(false)}
                       className="text-primary hover:underline font-medium"
